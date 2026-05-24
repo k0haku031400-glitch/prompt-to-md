@@ -6,6 +6,18 @@ const SYSTEM_PROMPT =
 
 export async function POST(request: Request) {
   try {
+    const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
+
+    if (!apiKey || apiKey === "ここにAPIキーを入力") {
+      return NextResponse.json(
+        {
+          error:
+            "ANTHROPIC_API_KEY が設定されていません。.env.local（ローカル）または Vercel の環境変数に API キーを追加してください。",
+        },
+        { status: 500 }
+      );
+    }
+
     const { prompt } = (await request.json()) as { prompt?: string };
 
     if (!prompt?.trim()) {
@@ -15,9 +27,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const client = new Anthropic({
-      apiKey: process.env.ANTHROPIC_API_KEY,
-    });
+    const client = new Anthropic({ apiKey });
 
     const message = await client.messages.create({
       model: "claude-sonnet-4-20250514",
@@ -33,6 +43,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ result });
   } catch (error) {
     console.error("API convert error:", error);
-    return NextResponse.json({ error: "Conversion failed" }, { status: 500 });
+
+    const message =
+      error instanceof Error ? error.message : "Conversion failed";
+
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
