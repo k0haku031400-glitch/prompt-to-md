@@ -75,7 +75,7 @@ export default function Home() {
             入力プロンプト
           </label>
           <textarea
-            className="min-h-[280px] flex-1 resize-y rounded-lg border border-gray-300 p-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="min-h-[280px] flex-1 resize-y rounded-lg border border-gray-600 bg-gray-900 p-3 text-sm text-white placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
             placeholder="例: ブログ記事を書いて。テーマはAIと仕事の未来。日本語で2000字。"
             value={input}
             onChange={(e) => setInput(e.target.value)}
